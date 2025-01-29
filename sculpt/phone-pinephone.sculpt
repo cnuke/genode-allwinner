@@ -19,3 +19,6 @@ presets:      morph_browser jitsi goa_testbed linphone
 launcher:     screenshot report_dump system_clock-dummy
 depot:        genodelabs cnuke alex-ab mstein nfeske cproc chelmuth jschlatow
 depot:        ssumpf skalk
+
+build: server/nitpicker driver/framebuffer/de server/gui_fader
+build: core lib/ld
