@@ -64,3 +64,20 @@ int __get_task_ioprio(struct task_struct * p)
 {
 	return IOPRIO_DEFAULT;
 }
+
+
+#include <linux/blkdev.h>
+#include <linux/sched.h>
+
+long __sched io_schedule_timeout(long timeout)
+{
+	long ret;
+	int  old_iowait = current->in_iowait;
+
+	current->in_iowait = 1;
+	blk_flush_plug(current->plug, true);
+	ret = schedule_timeout(timeout);
+	current->in_iowait = old_iowait;
+
+	return ret;
+}

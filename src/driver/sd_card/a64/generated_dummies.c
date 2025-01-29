@@ -464,14 +464,6 @@ int io_schedule_prepare(void)
 }
 
 
-#include <linux/sched.h>
-
-long __sched io_schedule_timeout(long timeout)
-{
-	lx_emul_trace_and_stop(__func__);
-}
-
-
 #include <linux/swiotlb.h>
 
 struct io_tlb_mem io_tlb_default_mem;
