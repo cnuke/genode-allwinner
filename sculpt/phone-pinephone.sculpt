@@ -21,4 +21,5 @@ depot:        genodelabs cnuke alex-ab mstein nfeske cproc chelmuth jschlatow
 depot:        ssumpf skalk
 
 build: server/nitpicker driver/framebuffer/de server/gui_fader
+build: driver/sd_card/a64
 build: core lib/ld
