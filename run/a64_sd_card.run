@@ -3,6 +3,8 @@ build {
 	driver/platform/a64
 	driver/sd_card/a64
 	app/block_tester
+	server/part_block
+	server/report_rom
 }
 
 create_boot_directory
@@ -43,10 +45,18 @@ install_config {
 					<clock name="mmc2" driver_name="mmc"/>
 					<reset-domain name="mmc2"/>
 				</device>
+
 				<policy label="a64_sd_card -> " info="yes">
 					<device name="sd_card"/>
 					<device name="emmc"/>
 				</policy>
+			</config>
+			<route> <any-service> <parent/> </any-service> </route>
+		</start>
+
+		<start name="report_rom" ram="2M">
+			<provides> <service name="Report"/> <service name="ROM"/> </provides>
+			<config verbose="yes">
 			</config>
 			<route> <any-service> <parent/> </any-service> </route>
 		</start>
@@ -68,23 +78,71 @@ install_config {
 			</route>
 		</start>
 
-		<start name="block_tester" ram="64M">
+		<start name="part_block" ram="10M">
+			<binary name="part_block"/>
+			<provides><service name="Block"/></provides>
+			<config>
+				<report partitions="yes"/>
+				<policy label_prefix="block_tester-1" partition="2" writeable="no"/>
+				<policy label_prefix="block_tester-2" partition="3" writeable="no"/>
+				<policy label_prefix="block_tester-3" partition="4" writeable="no"/>
+				<policy label_prefix="block_tester-4" partition="5" writeable="no"/>
+			</config>
+			<route>
+				<any-service><child name="a64_sd_card"/> <parent/><any-child/></any-service>
+			</route>
+		</start>
+		<start name="block_tester-1" ram="64M" caps="200">
+			<binary name="block_tester"/>
 			<config verbose="no" report="no" log="yes" stop_on_error="no">
 				<tests>
-					<sequential length="256M" size="1M" io_buffer="8M" batch="4"/>
-					<sequential start="2097152" write="no" length="256M" size="1M" io_buffer="8M" batch="4"/>
+					<sequential length="128M" size="4K" batch="128"/>
 				</tests>
 			</config>
 			<route>
-				<service name="ROM"> <parent/> </service>
-				<service name="PD">  <parent/> </service>
-				<service name="RM">  <parent/> </service>
-				<service name="CPU"> <parent/> </service>
-				<service name="LOG"> <parent/> </service>
-				<any-service> <any-child/> </any-service>
+				<service name="Block"><child name="part_block"/></service>
+				<any-service> <parent/> <any-child /> </any-service>
 			</route>
 		</start>
 
+		<start name="block_tester-2" ram="64M" caps="200">
+			<binary name="block_tester"/>
+			<config verbose="no" report="no" log="yes" stop_on_error="no">
+				<tests>
+					<sequential length="128M" size="4K" batch="128"/>
+				</tests>
+			</config>
+			<route>
+				<service name="Block"><child name="part_block"/></service>
+				<any-service> <parent/> <any-child /> </any-service>
+			</route>
+		</start>
+
+		<start name="block_tester-3" ram="64M" caps="200">
+			<binary name="block_tester"/>
+			<config verbose="no" report="no" log="yes" stop_on_error="no">
+				<tests>
+					<sequential length="128M" size="4K" batch="128"/>
+				</tests>
+			</config>
+			<route>
+				<service name="Block"><child name="part_block"/></service>
+				<any-service> <parent/> <any-child /> </any-service>
+			</route>
+		</start>
+
+		<start name="block_tester-4" ram="64M" caps="200">
+			<binary name="block_tester"/>
+			<config verbose="no" report="no" log="yes" stop_on_error="no">
+				<tests>
+					<sequential length="128M" size="4K" batch="128"/>
+				</tests>
+			</config>
+			<route>
+				<service name="Block"><child name="part_block"/></service>
+				<any-service> <parent/> <any-child /> </any-service>
+			</route>
+		</start>
 	</config>
 }
 
