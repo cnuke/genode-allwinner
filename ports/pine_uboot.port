@@ -9,7 +9,8 @@ URL(uboot) := https://github.com/u-boot/u-boot.git \
 DIR(uboot) := uboot
 PATCHES    := $(addprefix src/u-boot/pine/,fastboot.patch \
                                            bootm_len.patch \
-                                           skip_scp_handshake.patch)
+                                           skip_scp_handshake.patch,
+                                           pylibfdt-Makefile.patch)
 
 REV(arm_trusted_firmware) := v2.5
 URL(arm_trusted_firmware) := https://github.com/ARM-software/arm-trusted-firmware.git \
